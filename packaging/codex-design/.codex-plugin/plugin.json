@@ -1,0 +1,34 @@
+{
+  "name": "codex-design",
+  "version": "0.2.0",
+  "description": "Design local web apps and animation artifacts with a revisioned Workbench, reversible adjustments, and evidence-bound handoff.",
+  "author": {
+    "name": "Hawk"
+  },
+  "keywords": [
+    "design",
+    "workbench",
+    "frontend",
+    "visual-verification",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Design",
+    "shortDescription": "Local visual design and verification Workbench",
+    "longDescription": "Create and compare local HTML design directions, collect page, component, and region feedback, make reversible adjustments, verify desktop and mobile evidence, and hand an approved design back to Codex without letting the Workbench rewrite the target project.",
+    "developerName": "Hawk",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use Codex Design to create one strong web/app direction for this project.",
+      "Use Codex Design to annotate and revise this local interface.",
+      "Use Codex Design to verify this artifact and prepare a Codex handoff."
+    ],
+    "brandColor": "#D05B39"
+  }
+}

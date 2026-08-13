@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "schema": "codex-design.cxd",
+    "schemaVersion": "0.1.0",
+    "project": "legacy-v2",
+    "createdAt": "2026-07-16T00:00:00.000Z",
+    "updatedAt": "2026-07-20T03:12:08.986Z",
+    "revision": 5,
+    "appliedOperations": {}
+  },
+  "surface": "web/app",
+  "contract": {
+    "primarySubject": "selected web direction",
+    "compositionIntent": "Preserve a complete pre-collaboration V2 publication",
+    "referenceRole": "none",
+    "handoffTarget": "self-contained-html"
+  },
+  "tokens": { "manifest": "tokens.json" },
+  "frames": [{ "id": "stage.main", "type": "stage", "aspectRatio": "responsive" }],
+  "nodes": [
+    {
+      "id": "hero.title",
+      "type": "text",
+      "frame": "stage.main",
+      "role": "editable-node",
+      "dom": { "selector": "[data-cxd-node='hero.title']" }
+    }
+  ],
+  "references": [],
+  "verification": { "status": "pass", "report": "verification/report.json" },
+  "workspace": {
+    "selectedDirectionId": "direction-a",
+    "approvedDirectionId": "direction-a",
+    "directions": [
+      {
+        "id": "direction-a",
+        "name": "Signal Chamber",
+        "status": "approved",
+        "sourcePath": "directions/direction-a/source/index.html",
+        "sourceHash": "5b5650ebf5c17ebcd6fd9251b7c191eace8c5c86204ad33e6c4088e3b1a7d9c9",
+        "artifactPath": "directions/direction-a/canvas.html",
+        "artifactHash": "d7f0d2ea6cb6ee5c79b15a5adb05978a92ed631cd20606e4bcf471d0932070f1",
+        "revision": 1,
+        "adjustments": {
+          "hero.title": [{ "property": "fontSize", "value": 88 }]
+        }
+      }
+    ],
+    "comments": [
+      {
+        "id": "comment-resolved",
+        "directionId": "direction-a",
+        "target": {
+          "nodeId": "hero.title",
+          "bbox": { "x": 0.1, "y": 0.2, "width": 0.5, "height": 0.2 },
+          "viewport": "desktop"
+        },
+        "text": "This legacy comment was resolved.",
+        "proposedAdjustments": [],
+        "status": "resolved",
+        "createdAt": "2026-07-20T03:12:08.922Z"
+      },
+      {
+        "id": "comment-open",
+        "directionId": "direction-a",
+        "target": {
+          "bbox": { "x": 0.2, "y": 0.3, "width": 0.25, "height": 0.2 },
+          "viewport": "mobile"
+        },
+        "text": "This legacy comment remains open.",
+        "proposedAdjustments": [{ "property": "letterSpacing", "value": -2 }],
+        "status": "open",
+        "createdAt": "2026-07-20T03:12:08.986Z"
+      }
+    ],
+    "snapshots": [
+      {
+        "id": "snapshot-r0001-adjust-legacy-title",
+        "directionId": "direction-a",
+        "label": "Saved hero.title",
+        "projectRevision": 1,
+        "directionRevision": 1,
+        "sourceHash": "5b5650ebf5c17ebcd6fd9251b7c191eace8c5c86204ad33e6c4088e3b1a7d9c9",
+        "artifactHash": "d7f0d2ea6cb6ee5c79b15a5adb05978a92ed631cd20606e4bcf471d0932070f1",
+        "statePath": "snapshots/snapshot-r0001-adjust-legacy-title.json",
+        "stateHash": "0214d6a633b072c747d486adadf329d8de567656c60878f6adb47679c961d827",
+        "createdAt": "2026-07-20T03:12:08.899Z"
+      },
+      {
+        "id": "snapshot-r0004-approve-direction",
+        "directionId": "direction-a",
+        "label": "Approved Signal Chamber",
+        "projectRevision": 4,
+        "directionRevision": 1,
+        "sourceHash": "5b5650ebf5c17ebcd6fd9251b7c191eace8c5c86204ad33e6c4088e3b1a7d9c9",
+        "artifactHash": "d7f0d2ea6cb6ee5c79b15a5adb05978a92ed631cd20606e4bcf471d0932070f1",
+        "statePath": "snapshots/snapshot-r0004-approve-direction.json",
+        "stateHash": "99bfa2cf9e1457ee95163e9a47b43b6f49c14927ed51e54ab543fabb8c9814eb",
+        "createdAt": "2026-07-20T03:12:08.963Z"
+      }
+    ],
+    "generation": { "status": "idle" }
+  }
+}

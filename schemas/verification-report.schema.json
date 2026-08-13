@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.design/schemas/verification-report.schema.json",
+  "$comment": "codex-design-version:0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "surface", "projectRevision", "artifactHash", "status", "blocking", "warnings", "evidence", "nextAction"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "surface": { "enum": ["animation-demo", "web/app"] },
+    "projectRevision": { "type": "integer", "minimum": 0 },
+    "artifactHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "status": { "enum": ["not-run", "pass", "fixable", "reject"] },
+    "blocking": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate", "target", "issue", "fix"],
+        "properties": {
+          "gate": { "enum": ["runtime", "layout", "reference", "taste", "surface", "delivery"] },
+          "target": { "type": "string" },
+          "issue": { "type": "string", "minLength": 1 },
+          "fix": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate", "issue"],
+        "properties": {
+          "gate": { "enum": ["runtime", "layout", "reference", "taste", "surface", "delivery"] },
+          "issue": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact", "viewports", "statesOrBeats", "regions", "screenshots", "console", "lint", "referenceRole"],
+      "properties": {
+        "artifact": { "type": "string", "minLength": 1 },
+        "viewports": { "type": "array", "items": { "type": "string" } },
+        "statesOrBeats": { "type": "array", "items": { "type": "string" } },
+        "regions": { "type": "array", "items": { "type": "string" } },
+        "screenshots": { "type": "array", "items": { "type": "string" } },
+        "console": { "enum": ["clean", "errors", "not-checked"] },
+        "lint": { "enum": ["clean", "findings", "not-checked"] },
+        "referenceRole": { "enum": ["structural", "asset-only", "mood-only", "none"] }
+      }
+    },
+    "nextAction": { "enum": ["export", "patch", "regenerate"] }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "pass" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "blocking": { "type": "array", "maxItems": 0 },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "viewports": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "prefixItems": [
+                  { "const": "1440x900" },
+                  { "const": "390x844" }
+                ],
+                "items": false
+              },
+              "console": { "const": "clean" },
+              "lint": { "const": "clean" }
+            }
+          },
+          "nextAction": { "const": "export" }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "surface": { "const": "animation-demo" },
+              "evidence": {
+                "type": "object",
+                "properties": {
+                  "statesOrBeats": {
+                    "type": "array",
+                    "minItems": 7,
+                    "maxItems": 7,
+                    "prefixItems": [
+                      { "const": "poster" },
+                      { "const": "evidence" },
+                      { "const": "fold" },
+                      { "const": "final" },
+                      { "const": "pause" },
+                      { "const": "replay" },
+                      { "const": "reduced-motion" }
+                    ],
+                    "items": false
+                  },
+                  "regions": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "prefixItems": [
+                      { "const": "full-stage" },
+                      { "const": "report.sheet" },
+                      { "const": "report.summary" }
+                    ],
+                    "items": false
+                  },
+                  "screenshots": {
+                    "type": "array",
+                    "minItems": 8,
+                    "maxItems": 8,
+                    "prefixItems": [
+                      { "const": "verification/screenshots/desktop-poster.png" },
+                      { "const": "verification/screenshots/desktop-evidence.png" },
+                      { "const": "verification/screenshots/desktop-fold.png" },
+                      { "const": "verification/screenshots/desktop-final.png" },
+                      { "const": "verification/screenshots/mobile-final.png" },
+                      { "const": "verification/screenshots/material-report-sheet.png" },
+                      { "const": "verification/screenshots/dense-report-summary.png" },
+                      { "const": "verification/screenshots/reduced-motion.png" }
+                    ],
+                    "items": false
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "surface": { "const": "web/app" },
+              "evidence": {
+                "type": "object",
+                "properties": {
+                  "statesOrBeats": {
+                    "type": "array",
+                    "minItems": 11,
+                    "maxItems": 11,
+                    "prefixItems": [
+                      { "const": "browse" },
+                      { "const": "annotate-preview" },
+                      { "const": "annotate-composer" },
+                      { "const": "adjust" },
+                      { "const": "tweaks-simple" },
+                      { "const": "tweaks-pro" },
+                      { "const": "tweaks-code" },
+                      { "const": "directions" },
+                      { "const": "comment-pin" },
+                      { "const": "rollback" },
+                      { "const": "reduced-motion" }
+                    ],
+                    "items": false
+                  },
+                  "regions": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "prefixItems": [
+                      { "const": "full-canvas" },
+                      { "const": "hero.title" },
+                      { "const": "workbench.controls" }
+                    ],
+                    "items": false
+                  },
+                  "screenshots": {
+                    "type": "array",
+                    "minItems": 12,
+                    "maxItems": 12,
+                    "prefixItems": [
+                      { "const": "verification/screenshots/desktop-browse.png" },
+                      { "const": "verification/screenshots/mobile-browse.png" },
+                      { "const": "verification/screenshots/desktop-annotate-preview.png" },
+                      { "const": "verification/screenshots/desktop-annotate-composer.png" },
+                      { "const": "verification/screenshots/desktop-adjust.png" },
+                      { "const": "verification/screenshots/desktop-tweaks-simple.png" },
+                      { "const": "verification/screenshots/desktop-tweaks-pro.png" },
+                      { "const": "verification/screenshots/desktop-tweaks-code.png" },
+                      { "const": "verification/screenshots/desktop-directions.png" },
+                      { "const": "verification/screenshots/desktop-comment-pin.png" },
+                      { "const": "verification/screenshots/desktop-rollback.png" },
+                      { "const": "verification/screenshots/reduced-motion.png" }
+                    ],
+                    "items": false
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "surface": { "const": "web/app" },
+              "evidence": {
+                "type": "object",
+                "properties": {
+                  "statesOrBeats": {
+                    "type": "array",
+                    "minItems": 20,
+                    "maxItems": 20,
+                    "prefixItems": [
+                      { "const": "browse" },
+                      { "const": "annotate-preview" },
+                      { "const": "annotate-composer" },
+                      { "const": "adjust" },
+                      { "const": "tweaks-simple" },
+                      { "const": "tweaks-pro" },
+                      { "const": "tweaks-code" },
+                      { "const": "directions" },
+                      { "const": "comment-pin" },
+                      { "const": "rollback" },
+                      { "const": "reduced-motion" },
+                      { "const": "activity-open" },
+                      { "const": "feedback-pending" },
+                      { "const": "feedback-processing" },
+                      { "const": "feedback-needs-input" },
+                      { "const": "verification-waiting" },
+                      { "const": "verification-running" },
+                      { "const": "verification-pass" },
+                      { "const": "verification-fail" },
+                      { "const": "handoff-ready" }
+                    ],
+                    "items": false
+                  },
+                  "regions": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "prefixItems": [
+                      { "const": "full-canvas" },
+                      { "const": "hero.title" },
+                      { "const": "workbench.controls" }
+                    ],
+                    "items": false
+                  },
+                  "screenshots": {
+                    "type": "array",
+                    "minItems": 22,
+                    "maxItems": 22,
+                    "prefixItems": [
+                      { "const": "verification/screenshots/desktop-browse.png" },
+                      { "const": "verification/screenshots/mobile-browse.png" },
+                      { "const": "verification/screenshots/desktop-annotate-preview.png" },
+                      { "const": "verification/screenshots/desktop-annotate-composer.png" },
+                      { "const": "verification/screenshots/desktop-adjust.png" },
+                      { "const": "verification/screenshots/desktop-tweaks-simple.png" },
+                      { "const": "verification/screenshots/desktop-tweaks-pro.png" },
+                      { "const": "verification/screenshots/desktop-tweaks-code.png" },
+                      { "const": "verification/screenshots/desktop-directions.png" },
+                      { "const": "verification/screenshots/desktop-comment-pin.png" },
+                      { "const": "verification/screenshots/desktop-rollback.png" },
+                      { "const": "verification/screenshots/reduced-motion.png" },
+                      { "const": "verification/screenshots/desktop-activity-open.png" },
+                      { "const": "verification/screenshots/mobile-activity-open.png" },
+                      { "const": "verification/screenshots/desktop-feedback-pending.png" },
+                      { "const": "verification/screenshots/desktop-feedback-processing.png" },
+                      { "const": "verification/screenshots/desktop-feedback-needs-input.png" },
+                      { "const": "verification/screenshots/desktop-verification-waiting.png" },
+                      { "const": "verification/screenshots/desktop-verification-running.png" },
+                      { "const": "verification/screenshots/desktop-verification-pass.png" },
+                      { "const": "verification/screenshots/desktop-verification-fail.png" },
+                      { "const": "verification/screenshots/desktop-handoff-ready.png" }
+                    ],
+                    "items": false
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

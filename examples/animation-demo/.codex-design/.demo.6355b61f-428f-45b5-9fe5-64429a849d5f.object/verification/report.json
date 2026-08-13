@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "0.1.0",
+  "surface": "animation-demo",
+  "projectRevision": 1,
+  "artifactHash": "d94b46e6f2a7c6dcc27a0d1ba151473136777dae2cc07e8527f41fa2db1092d5",
+  "status": "pass",
+  "blocking": [],
+  "warnings": [],
+  "evidence": {
+    "artifact": "canvas.html",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "statesOrBeats": [
+      "poster",
+      "evidence",
+      "fold",
+      "final",
+      "pause",
+      "replay",
+      "reduced-motion"
+    ],
+    "regions": [
+      "full-stage",
+      "report.sheet",
+      "report.summary"
+    ],
+    "screenshots": [
+      "verification/screenshots/desktop-poster.png",
+      "verification/screenshots/desktop-evidence.png",
+      "verification/screenshots/desktop-fold.png",
+      "verification/screenshots/desktop-final.png",
+      "verification/screenshots/mobile-final.png",
+      "verification/screenshots/material-report-sheet.png",
+      "verification/screenshots/dense-report-summary.png",
+      "verification/screenshots/reduced-motion.png"
+    ],
+    "console": "clean",
+    "lint": "clean",
+    "referenceRole": "none"
+  },
+  "nextAction": "export"
+}

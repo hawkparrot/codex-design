@@ -1,0 +1,24 @@
+{
+  "schema": "codex-design.workspace-snapshot",
+  "schemaVersion": "0.1.0",
+  "id": "snapshot-r0004-approve-direction",
+  "project": "legacy-v2",
+  "label": "Approved Signal Chamber",
+  "projectRevision": 4,
+  "directionRevision": 1,
+  "directionId": "direction-a",
+  "selectedDirectionId": "direction-a",
+  "approvedDirectionId": "direction-a",
+  "direction": {
+    "id": "direction-a",
+    "name": "Signal Chamber",
+    "status": "approved",
+    "sourcePath": "directions/direction-a/source/index.html",
+    "sourceHash": "5b5650ebf5c17ebcd6fd9251b7c191eace8c5c86204ad33e6c4088e3b1a7d9c9",
+    "artifactPath": "directions/direction-a/canvas.html",
+    "artifactHash": "d7f0d2ea6cb6ee5c79b15a5adb05978a92ed631cd20606e4bcf471d0932070f1",
+    "revision": 1,
+    "adjustments": { "hero.title": [{ "property": "fontSize", "value": 88 }] }
+  },
+  "createdAt": "2026-07-20T03:12:08.963Z"
+}

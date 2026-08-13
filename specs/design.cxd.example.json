@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "schema": "codex-design.cxd",
+    "schemaVersion": "0.1.0",
+    "project": "xueqing-agent-demo",
+    "createdAt": "2026-07-15T00:00:00.000Z",
+    "updatedAt": "2026-07-15T00:00:00.000Z",
+    "revision": 0,
+    "appliedOperations": {}
+  },
+  "surface": "animation-demo",
+  "contract": {
+    "primarySubject": "student learning report sheet",
+    "compositionIntent": "a tactile report remains the dominant subject across every beat",
+    "referenceRole": "structural",
+    "handoffTarget": "self-contained-html"
+  },
+  "tokens": {
+    "manifest": "tokens.json"
+  },
+  "frames": [
+    {
+      "id": "stage.main",
+      "type": "stage",
+      "aspectRatio": "16:9"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hero.title",
+      "type": "text",
+      "frame": "stage.main",
+      "text": "Learning evidence, folded into one report",
+      "role": "beat-headline",
+      "bindings": {
+        "fontSize": "type.display",
+        "color": "color.text"
+      },
+      "dom": {
+        "selector": "[data-cxd-node='hero.title']"
+      }
+    },
+    {
+      "id": "report.sheet",
+      "type": "beat-subject",
+      "frame": "stage.main",
+      "role": "persistent-subject",
+      "dom": {
+        "selector": "[data-cxd-node='report.sheet']"
+      }
+    }
+  ],
+  "animation": {
+    "durationMs": 18000,
+    "qaHooks": {
+      "setStep": "window.setDemoStep",
+      "play": "window.playDemo",
+      "pause": "window.pauseDemo",
+      "replay": "window.replayDemo"
+    },
+    "beats": [
+      {
+        "id": "beat.poster",
+        "timeMs": 0,
+        "durationMs": 4500,
+        "label": "poster",
+        "state": "blank report waits on desk"
+      },
+      {
+        "id": "beat.evidence",
+        "timeMs": 4500,
+        "durationMs": 4500,
+        "label": "evidence enters",
+        "state": "classroom signals stamp onto the report"
+      },
+      {
+        "id": "beat.fold",
+        "timeMs": 9000,
+        "durationMs": 4500,
+        "label": "report folds",
+        "state": "paper folds reveal diagnosis layers"
+      },
+      {
+        "id": "beat.final",
+        "timeMs": 13500,
+        "durationMs": 4500,
+        "label": "final",
+        "state": "teacher sees grouped intervention priorities"
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "ref.concept",
+      "path": "references/concept.png",
+      "role": "structural",
+      "notes": "preserve paper/report artifact and unfolding motion"
+    }
+  ],
+  "verification": {
+    "status": "not-run",
+    "report": "verification/report.json"
+  }
+}

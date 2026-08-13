@@ -1,0 +1,20 @@
+{
+  "name": "codex-design-local",
+  "interface": {
+    "displayName": "Codex Design"
+  },
+  "plugins": [
+    {
+      "name": "codex-design",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-design"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

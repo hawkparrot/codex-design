@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.design/schemas/workspace.schema.json",
+  "$comment": "codex-design-version:0.1.0",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+    },
+    "adjustment": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["property", "value"],
+          "properties": {
+            "property": { "const": "fontFamily" },
+            "value": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9 ,.-]{0,127}$" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["property", "value"],
+          "properties": {
+            "property": { "enum": ["color", "backgroundColor"] },
+            "value": { "type": "string", "pattern": "^#[a-fA-F0-9]{6}$" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["property", "value"],
+          "properties": {
+            "property": { "const": "textAlign" },
+            "value": { "enum": ["left", "center", "right"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["property", "value"],
+          "properties": {
+            "property": { "const": "motionEasing" },
+            "value": { "enum": ["linear", "ease", "ease-in", "ease-out", "ease-in-out", "expo.out", "quart.out", "spring.soft"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["property", "value"],
+          "properties": {
+            "property": { "const": "fontSize" },
+            "value": { "type": "number", "minimum": 8, "maximum": 512 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["property", "value"],
+          "properties": {
+            "property": { "const": "lineHeight" },
+            "value": { "type": "number", "minimum": 0.5, "maximum": 4 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["property", "value"],
+          "properties": {
+            "property": { "const": "letterSpacing" },
+            "value": { "type": "number", "minimum": -20, "maximum": 100 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["property", "value"],
+          "properties": {
+            "property": { "enum": ["padding", "gap", "borderRadius"] },
+            "value": { "type": "number", "minimum": 0, "maximum": 1000 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["property", "value"],
+          "properties": {
+            "property": { "const": "opacity" },
+            "value": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["property", "value"],
+          "properties": {
+            "property": { "enum": ["width", "height"] },
+            "value": { "type": "number", "minimum": 1, "maximum": 10000 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["property", "value"],
+          "properties": {
+            "property": { "enum": ["x", "y"] },
+            "value": { "type": "number", "minimum": -10000, "maximum": 10000 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["property", "value"],
+          "properties": {
+            "property": { "enum": ["motionDelay", "motionDuration"] },
+            "value": { "type": "number", "minimum": 0, "maximum": 60000 }
+          }
+        }
+      ]
+    },
+    "direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "status", "sourcePath", "sourceHash", "artifactPath", "artifactHash", "revision", "adjustments"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "enum": ["draft", "selected", "approved", "frozen"] },
+        "sourcePath": { "$ref": "#/$defs/relativePath" },
+        "sourceHash": { "$ref": "#/$defs/hash" },
+        "artifactPath": { "$ref": "#/$defs/relativePath" },
+        "artifactHash": { "$ref": "#/$defs/hash" },
+        "revision": { "type": "integer", "minimum": 0 },
+        "adjustments": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/id" },
+          "additionalProperties": {
+            "type": "array",
+            "maxItems": 24,
+            "items": { "$ref": "#/$defs/adjustment" }
+          }
+        }
+      }
+    },
+    "currentDirection": {
+      "allOf": [
+        { "$ref": "#/$defs/direction" },
+        { "type": "object", "properties": { "status": { "enum": ["draft", "selected", "frozen"] } } }
+      ]
+    },
+    "normalizedRect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    },
+    "legacyCommentTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bbox", "viewport"],
+      "properties": {
+        "nodeId": { "$ref": "#/$defs/id" },
+        "bbox": { "$ref": "#/$defs/normalizedRect" },
+        "viewport": { "enum": ["desktop", "mobile"] }
+      }
+    },
+    "commentTarget": {
+      "oneOf": [
+        { "$ref": "#/$defs/legacyCommentTarget" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "direction" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "nodeId", "bbox", "viewport"],
+          "properties": {
+            "kind": { "const": "node" },
+            "nodeId": { "$ref": "#/$defs/id" },
+            "bbox": { "$ref": "#/$defs/normalizedRect" },
+            "viewport": { "enum": ["desktop", "mobile"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "documentRect", "viewport"],
+          "properties": {
+            "kind": { "const": "region" },
+            "documentRect": { "$ref": "#/$defs/normalizedRect" },
+            "viewport": { "enum": ["desktop", "mobile"] }
+          }
+        }
+      ]
+    },
+    "currentComment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "directionId", "target", "text", "proposedAdjustments", "status", "createdAt"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "directionId": { "$ref": "#/$defs/id" },
+        "target": { "$ref": "#/$defs/commentTarget" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "proposedAdjustments": {
+          "type": "array",
+          "maxItems": 24,
+          "items": { "$ref": "#/$defs/adjustment" }
+        },
+        "status": { "enum": ["pending", "processing", "resolved", "needs-input"] },
+        "claim": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "claimedAt", "expiresAt"],
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "claimedAt": { "type": "string", "minLength": 1 },
+            "expiresAt": { "type": "string", "minLength": 1 }
+          }
+        },
+        "resolvedRevision": { "type": "integer", "minimum": 0 },
+        "resolution": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "pending" } }, "required": ["status"] },
+          "then": { "properties": { "claim": false, "resolvedRevision": false, "resolution": false } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "processing" } }, "required": ["status"] },
+          "then": {
+            "required": ["claim"],
+            "properties": { "resolvedRevision": false, "resolution": false }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "resolved" } }, "required": ["status"] },
+          "then": {
+            "required": ["resolvedRevision", "resolution"],
+            "properties": { "claim": false }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "needs-input" } }, "required": ["status"] },
+          "then": {
+            "required": ["resolution"],
+            "properties": { "claim": false, "resolvedRevision": false }
+          }
+        }
+      ]
+    },
+    "legacyComment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "directionId", "target", "text", "proposedAdjustments", "status", "createdAt"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "directionId": { "$ref": "#/$defs/id" },
+        "target": { "$ref": "#/$defs/commentTarget" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "proposedAdjustments": {
+          "type": "array",
+          "maxItems": 24,
+          "items": { "$ref": "#/$defs/adjustment" }
+        },
+        "status": { "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "directionId", "label", "projectRevision", "directionRevision", "sourceHash", "artifactHash", "statePath", "stateHash", "createdAt"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "directionId": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "projectRevision": { "type": "integer", "minimum": 0 },
+        "directionRevision": { "type": "integer", "minimum": 0 },
+        "sourceHash": { "$ref": "#/$defs/hash" },
+        "artifactHash": { "$ref": "#/$defs/hash" },
+        "statePath": { "$ref": "#/$defs/relativePath" },
+        "stateHash": { "$ref": "#/$defs/hash" },
+        "createdAt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "generation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status"],
+          "properties": { "status": { "const": "idle" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "requestPath"],
+          "properties": {
+            "status": { "const": "requested" },
+            "requestPath": { "$ref": "#/$defs/relativePath" }
+          }
+        }
+      ]
+    },
+    "workspaceBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selectedDirectionId", "directions", "comments", "snapshots", "generation"],
+      "properties": {
+        "workspaceVersion": true,
+        "selectedDirectionId": { "$ref": "#/$defs/id" },
+        "approvedDirectionId": { "$ref": "#/$defs/id" },
+        "directions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/direction" }
+        },
+        "comments": { "type": "array" },
+        "snapshots": { "type": "array", "items": { "$ref": "#/$defs/snapshot" } },
+        "generation": { "$ref": "#/$defs/generation" }
+      }
+    },
+    "currentWorkspace": {
+      "allOf": [
+        { "$ref": "#/$defs/workspaceBase" },
+        {
+          "type": "object",
+          "required": ["workspaceVersion"],
+          "properties": {
+            "workspaceVersion": { "const": 2 },
+            "approvedDirectionId": false,
+            "directions": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": { "$ref": "#/$defs/currentDirection" }
+            },
+            "comments": { "type": "array", "items": { "$ref": "#/$defs/currentComment" } }
+          }
+        }
+      ]
+    },
+    "approvalCompatibilityWorkspace": {
+      "allOf": [
+        { "$ref": "#/$defs/workspaceBase" },
+        {
+          "type": "object",
+          "required": ["workspaceVersion"],
+          "properties": {
+            "workspaceVersion": { "const": 2 },
+            "approvedDirectionId": { "$ref": "#/$defs/id" },
+            "directions": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "contains": {
+                "type": "object",
+                "properties": { "status": { "const": "approved" } },
+                "required": ["status"]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "comments": { "type": "array", "items": { "$ref": "#/$defs/currentComment" } }
+          }
+        }
+      ]
+    },
+    "legacyWorkspace": {
+      "allOf": [
+        { "$ref": "#/$defs/workspaceBase" },
+        {
+          "type": "object",
+          "properties": {
+            "workspaceVersion": false,
+            "comments": { "type": "array", "items": { "$ref": "#/$defs/legacyComment" } }
+          },
+          "allOf": [
+            {
+              "if": {
+                "anyOf": [
+                  {
+                    "properties": { "approvedDirectionId": { "$ref": "#/$defs/id" } },
+                    "required": ["approvedDirectionId"]
+                  },
+                  {
+                    "properties": {
+                      "directions": {
+                        "type": "array",
+                        "contains": {
+                          "type": "object",
+                          "properties": { "status": { "const": "approved" } },
+                          "required": ["status"]
+                        }
+                      }
+                    },
+                    "required": ["directions"]
+                  }
+                ]
+              },
+              "then": {
+                "properties": {
+                  "directions": {
+                    "type": "array",
+                    "contains": {
+                      "type": "object",
+                      "properties": { "status": { "const": "approved" } },
+                      "required": ["status"]
+                    },
+                    "minContains": 1,
+                    "maxContains": 1
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/currentWorkspace" },
+    { "$ref": "#/$defs/approvalCompatibilityWorkspace" },
+    { "$ref": "#/$defs/legacyWorkspace" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "codex-design.target-baseline",
+  "schemaVersion": "0.1.0",
+  "targetPath": "/tmp/codex-design-legacy-v2-target/index.html",
+  "baselineHash": "dce78f0c52829de7b797f4b5da0efe7da44f8dc605160195c94398ce09125083",
+  "capturedAt": "2026-07-16T00:00:00.000Z"
+}

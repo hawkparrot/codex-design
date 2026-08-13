@@ -1,0 +1,12 @@
+{
+  "id": "op_title_001",
+  "op": "setText",
+  "target": "hero.title",
+  "value": "See the learning signal before the lesson ends",
+  "expectedChange": "Only the hero title changes",
+  "verification": {
+    "regions": ["hero.title", "report.sheet"],
+    "viewports": ["desktop", "mobile"]
+  },
+  "baseRevision": 0
+}

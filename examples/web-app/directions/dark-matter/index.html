@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="">
+  <title>NEON VOID — Dark Matter</title>
+  <style>
+    :root {
+      --black: #050504;
+      --warm: #d39b62;
+      --ivory: #ebe4d9;
+      --ash: #827b72;
+      --hair: rgba(235,228,217,.14);
+      --gx: 0px;
+      --gy: 0px;
+      color-scheme: dark;
+      color: var(--ivory);
+      background: var(--black);
+      font-family: Georgia, "Times New Roman", serif;
+      scroll-behavior: smooth;
+    }
+    * { box-sizing: border-box; }
+    html,body { min-width: 320px; margin: 0; background: var(--black); }
+    body { overflow-x: clip; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    :focus-visible { outline: 1px solid var(--warm); outline-offset: 6px; }
+
+    .nav-shell {
+      position: absolute; z-index: 20; inset: 0 0 auto;
+      height: 94px; padding: 0 clamp(22px,4vw,62px);
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      border-bottom: 1px solid var(--hair);
+      font-family: "Avenir Next", "Gill Sans", sans-serif;
+    }
+    .brand { justify-self: start; font-size: 11px; font-weight: 700; letter-spacing: .24em; }
+    .nav { display: flex; gap: 42px; color: var(--ash); font-size: 9px; text-transform: uppercase; letter-spacing: .18em; }
+    .nav a { transition: color .3s; }
+    .nav a:hover { color: var(--ivory); }
+    .power {
+      justify-self: end; width: 44px; height: 44px; border: 1px solid var(--hair); border-radius: 50%; background: transparent; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .power::before { content:""; width: 14px; height: 14px; border: 1px solid var(--warm); border-radius: 50%; box-shadow: 0 0 16px var(--warm); }
+    .power[aria-pressed="false"]::before { border-color: var(--ash); box-shadow: none; }
+
+    .hero { min-height: 112svh; position: relative; overflow: clip; padding: 94px clamp(22px,4vw,62px) 56px; display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); grid-template-rows: 1fr auto auto; }
+    .hero::after { content:""; position:absolute; inset:auto 4vw 0; height:1px; background:var(--hair); }
+    .eyebrow { grid-column: 1/4; align-self: center; position: relative; z-index: 4; color: var(--warm); font-family: "Avenir Next",sans-serif; font-size: 9px; text-transform: uppercase; letter-spacing: .2em; }
+    .eyebrow::before { content:""; display:block; width:46px; height:1px; background:var(--warm); margin-bottom:18px; }
+    .hero-title { grid-column: 1/10; grid-row: 2; position: relative; z-index: 4; margin: 0; font-size: 14.5rem; line-height: .68; letter-spacing: 0; font-weight: 400; }
+    .hero-title span { display:block; }
+    .hero-title span:last-child { margin-left: 23%; font-style: italic; color: var(--warm); }
+    .hero-meta { grid-column: 1/-1; grid-row: 3; position:relative;z-index:4; min-height: 130px; display:grid; grid-template-columns:3fr 2fr 2fr; gap:5vw; align-items:center; }
+    .hero-body { max-width: 48ch; margin:0; color:var(--ash); font-size:13px; line-height:1.7; }
+    .hero-body b { color:var(--ivory); font-weight:400; }
+    .hero-actions { display:flex; align-items:center; gap:26px; }
+    .hero-action { padding:0; min-height:42px; border:0; border-bottom:1px solid var(--hair); background:transparent; cursor:pointer; font-family:"Avenir Next",sans-serif; font-size:9px; text-transform:uppercase; letter-spacing:.18em; }
+    .hero-action.primary { color:var(--warm); border-color:var(--warm); }
+    .hero-count { justify-self:end; font-family:"Avenir Next",sans-serif; font-size:9px; letter-spacing:.14em; color:var(--ash); }
+
+    .gravity-field { position:absolute; z-index:1; top:9%; right:2%; width:min(68vw,970px); aspect-ratio:1; transform:translate(var(--gx),var(--gy)); transition:transform .4s cubic-bezier(.2,.7,.2,1); }
+    .gravity-field::before { content:""; position:absolute; inset:14%; border-radius:50%; border:1px solid rgba(211,155,98,.08); animation: halo 7s ease-in-out infinite; }
+    .gravity-ring { position:absolute; left:50%; top:50%; width:var(--size); height:calc(var(--size)*.44); border:1px solid rgba(211,155,98,var(--alpha)); border-radius:50%; transform:translate(-50%,-50%) rotate(var(--tilt)); animation: gravity var(--speed) linear infinite; }
+    .gravity-ring:nth-child(even) { animation-direction:reverse; }
+    .gravity-core { position:absolute; left:50%; top:50%; width:18%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%); background:#000; box-shadow:0 0 0 1px var(--warm),0 0 65px var(--warm); animation:void-pulse 5.2s ease-in-out infinite; }
+    .gravity-flare { position:absolute; left:16%; right:16%; top:50%; height:1px; background:var(--warm); box-shadow:0 0 25px var(--warm); transform:rotate(-9deg); animation:flare 6.4s cubic-bezier(.7,0,.2,1) infinite; }
+    .grain { position:fixed;z-index:40;inset:0;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+    .manifesto { min-height:125vh; position:relative; overflow:clip; padding:clamp(110px,15vw,220px) clamp(22px,8vw,120px); border-bottom:1px solid var(--hair); display:grid; grid-template-columns:1fr 2.2fr; gap:9vw; }
+    .manifesto-aside { font-family:"Avenir Next",sans-serif; font-size:9px; line-height:2; letter-spacing:.15em; text-transform:uppercase; color:var(--ash); }
+    .manifesto-aside span { color:var(--warm); }
+    .manifesto-main { align-self:center; }
+    .manifesto h2 { margin:0; max-width:11ch; font-size:8.5rem; line-height:.92; letter-spacing:0; font-weight:400; }
+    .manifesto h2 em { color:var(--warm); font-weight:400; }
+    .manifesto p { max-width:42ch; margin:58px 0 0 34%; color:var(--ash); font-size:14px; line-height:1.8; }
+    .slow-arc { position:absolute; right:-12%; bottom:4%; width:58vw; aspect-ratio:1; border:1px solid rgba(211,155,98,.25); border-radius:50%; animation:arc-drift 12s ease-in-out infinite; }
+
+    .details { min-height:112vh; display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--hair); }
+    .details-intro { padding:clamp(90px,10vw,150px) clamp(22px,7vw,105px); display:flex; flex-direction:column; justify-content:space-between; border-right:1px solid var(--hair); }
+    .details-intro small { color:var(--warm); font-family:"Avenir Next",sans-serif; font-size:9px; letter-spacing:.18em; }
+    .details h2 { margin:0; font-size:9.25rem; line-height:.75; letter-spacing:0; font-weight:400; }
+    .details h2 i { display:block; margin-left:20%; color:var(--warm); font-weight:400; }
+    .details-intro p { max-width:35ch; color:var(--ash); line-height:1.75; }
+    .metric-list { padding:clamp(70px,9vw,135px) clamp(22px,6vw,90px); display:flex; flex-direction:column; justify-content:center; }
+    .metric { display:grid;grid-template-columns:1fr auto;gap:24px;padding:34px 0;border-top:1px solid var(--hair);font-family:"Avenir Next",sans-serif; }
+    .metric:last-child { border-bottom:1px solid var(--hair); }
+    .metric span { color:var(--ash); font-size:10px; text-transform:uppercase;letter-spacing:.12em; }
+    .metric strong { grid-row:1/3;grid-column:2;font-family:Georgia,serif;font-size:52px;font-weight:400;color:var(--warm); }
+    .metric-bar { width:100%;height:1px;background:var(--hair);overflow:hidden; }
+    .metric-bar i { display:block;width:var(--value);height:100%;background:var(--warm);transform-origin:left;animation:metric-breathe 5.4s ease-in-out infinite; }
+
+    .finale { min-height:100vh;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden; }
+    .finale::before,.finale::after { content:"";position:absolute;border:1px solid var(--hair);border-radius:50%;aspect-ratio:1; }
+    .finale::before { width:72vmin;animation:final-orbit 15s linear infinite; }
+    .finale::after { width:42vmin;border-color:rgba(211,155,98,.35);animation:final-orbit 9s linear infinite reverse; }
+    .finale-inner { position:relative;z-index:3; }
+    .finale small { color:var(--warm);font-family:"Avenir Next",sans-serif;font-size:9px;letter-spacing:.2em; }
+    .finale h2 { margin:34px 0 48px;font-size:11.5rem;font-weight:400;line-height:.76;letter-spacing:0; }
+    .connect { min-width:180px;min-height:52px;border:1px solid var(--warm);background:transparent;color:var(--warm);cursor:pointer;font-family:"Avenir Next",sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:.18em;transition:background .3s,color .3s; }
+    .connect:hover { background:var(--warm);color:var(--black); }
+
+    .footer { min-height:84px;padding:0 clamp(22px,4vw,62px);display:flex;align-items:center;justify-content:space-between;color:var(--ash);font-family:"Avenir Next",sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:.14em; }
+    .footer span:last-child::before { content:"";display:inline-block;width:6px;height:6px;margin-right:12px;border-radius:50%;background:var(--warm);box-shadow:0 0 12px var(--warm);animation:online 2s steps(2) infinite; }
+
+    .modal { position:fixed;z-index:60;inset:0;display:grid;place-items:center;padding:22px;background:rgba(5,5,4,.9);backdrop-filter:blur(16px);transition:opacity .3s; }
+    .modal[aria-hidden="true"] { opacity:0;pointer-events:none; }
+    .modal-card { position:relative;width:min(650px,100%);padding:90px 70px;border:1px solid var(--hair);background:var(--black);text-align:center; }
+    .modal-card::before { content:"";position:absolute;inset:18px;border:1px solid rgba(211,155,98,.25); }
+    .modal-close { position:absolute;z-index:2;top:30px;right:30px;width:38px;height:38px;border:1px solid var(--hair);background:transparent;cursor:pointer; }
+    .modal h2 { margin:0 0 20px;font-size:5.4rem;font-weight:400;color:var(--warm); }
+    .modal p { margin:0;color:var(--ash);font-family:"Avenir Next",sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase; }
+    body.is-dimmed [data-motion-moment],body.is-dimmed .gravity-ring,body.is-dimmed .metric-bar i { animation-play-state:paused;opacity:.12; }
+
+    @keyframes gravity { to { transform:translate(-50%,-50%) rotate(calc(var(--tilt) + 360deg)); } }
+    @keyframes halo { 0%,100% { transform:scale(.82);opacity:.25; } 50% { transform:scale(1.16);opacity:.8; } }
+    @keyframes void-pulse { 0%,100% { transform:translate(-50%,-50%) scale(.82); } 50% { transform:translate(-50%,-50%) scale(1.08);box-shadow:0 0 0 1px var(--warm),0 0 90px var(--warm); } }
+    @keyframes flare { 0%,18%,100% { transform:rotate(-9deg) scaleX(.05);opacity:0; } 35%,70% { transform:rotate(-9deg) scaleX(1);opacity:1; } 83% { opacity:0; } }
+    @keyframes arc-drift { 0%,100% { transform:translate(8%,18%) rotate(0); } 50% { transform:translate(-5%,-8%) rotate(24deg); } }
+    @keyframes metric-breathe { 0%,100% { transform:scaleX(.12);opacity:.25; } 42%,70% { transform:scaleX(1);opacity:1; } }
+    @keyframes final-orbit { to { transform:rotate(360deg) scaleX(.72); } }
+    @keyframes online { 50% { opacity:.25; } }
+
+    @media (max-width:760px) {
+      .nav-shell { height:116px;padding:16px 18px;grid-template-columns:1fr auto;grid-template-rows:1fr 1fr; }
+      .nav { grid-row:2;grid-column:1/-1;justify-content:space-between;gap:12px; }
+      .power { width:36px;height:36px; }
+      .hero { min-height:calc(100svh + 100px);padding:116px 18px 34px;grid-template-columns:repeat(6,minmax(0,1fr)); }
+      .eyebrow { grid-column:1/4;align-self:start;margin-top:46px; }
+      .hero-title { grid-column:1/7;font-size:7rem; }
+      .hero-title span:last-child { margin-left:8%; }
+      .hero-meta { grid-template-columns:1fr;gap:24px;min-height:230px;padding-top:28px; }
+      .hero-actions { flex-wrap:wrap; }
+      .hero-count { justify-self:start; }
+      .gravity-field { width:145vw;right:-64%;top:5%;opacity:.66; }
+      .manifesto { min-height:auto;grid-template-columns:1fr;gap:70px;padding:110px 20px; }
+      .manifesto h2 { font-size:60px; }
+      .manifesto p { margin-left:12%; }
+      .details { min-height:auto;grid-template-columns:1fr; }
+      .details-intro { min-height:620px;padding:90px 20px;border-right:0;border-bottom:1px solid var(--hair); }
+      .metric-list { padding:70px 20px 100px; }
+      .finale { min-height:82vh; }
+      .footer { padding:0 18px; }
+      .modal-card { padding:80px 28px; }
+    }
+    @media (min-width:761px) and (max-width:1180px) {
+      .hero-title { font-size:10.5rem; }
+      .manifesto h2 { font-size:6.8rem; }
+      .details h2 { font-size:7rem; }
+      .finale h2 { font-size:8rem; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation:none !important;transition:none !important;scroll-behavior:auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-shell">
+    <a class="brand" data-cxd-node="nav.brand" href="#hero">NEON VOID</a>
+    <nav class="nav" data-cxd-node="nav.primary" aria-label="Primary"><a href="#motion">Motion</a><a href="#depth">Depth</a><a href="#response">Response</a></nav>
+    <button class="power" id="power" type="button" aria-label="Toggle field power" aria-pressed="true"></button>
+  </header>
+  <main>
+    <section class="hero" id="hero">
+      <div class="eyebrow" data-cxd-node="hero.eyebrow">Dark matter / gravitational field<br>01 / 05</div>
+      <h1 class="hero-title" data-cxd-node="hero.title"><span>NEON</span><span>VOID</span></h1>
+      <div class="hero-meta">
+        <p class="hero-body" data-cxd-node="hero.body"><b>Motion / light persistence.</b> Depth / reflected space. Response / live current. A slow field for ideas with enough gravity to bend the interface around them.</p>
+        <div class="hero-actions"><button class="hero-action primary" data-cxd-node="hero.primary" type="button" data-scroll="#motion">Ignition</button><button class="hero-action" data-cxd-node="hero.secondary" id="connect" type="button">Connect</button></div>
+        <span class="hero-count">CIRCUIT / ONLINE</span>
+      </div>
+      <div class="gravity-field" id="response-field" data-cxd-node="field.primary" aria-hidden="true">
+        <i class="gravity-ring" style="--size:92%;--alpha:.14;--tilt:12deg;--speed:34s"></i><i class="gravity-ring" style="--size:76%;--alpha:.24;--tilt:-18deg;--speed:27s"></i><i class="gravity-ring" style="--size:61%;--alpha:.34;--tilt:28deg;--speed:21s"></i><i class="gravity-ring" style="--size:44%;--alpha:.5;--tilt:-34deg;--speed:16s"></i>
+        <i class="gravity-core" data-motion-moment="void-pulse"></i><i class="gravity-flare" data-motion-moment="flare"></i>
+      </div>
+    </section>
+
+    <section class="manifesto" id="motion" data-cxd-node="section.manifesto">
+      <aside class="manifesto-aside"><span>01 / MOTION</span><br>极速 动效<br>light persistence<br><br>02 / DEPTH<br>沉浸 视觉<br>reflected space</aside>
+      <div class="manifesto-main"><h2>What moves<br>leaves a <em>trace.</em></h2><p>Ignition begins at the edge of perception. The response arrives as a line of warm light, disappears into depth, then returns as live current.</p></div>
+      <i class="slow-arc" data-motion-moment="slow-arc" aria-hidden="true"></i>
+    </section>
+
+    <section class="details" id="depth" data-cxd-node="section.details">
+      <div class="details-intro"><small>03 / RESPONSE — CAPABILITY / VOLTAGE</small><h2>能力<i>矩阵.</i></h2><p>Four measures, held in tension. The system stays quiet until its response has meaning.</p></div>
+      <div class="metric-list" id="response">
+        <div class="metric"><span>HTML / CSS</span><span class="metric-bar"><i style="--value:95%"></i></span><strong>95</strong></div>
+        <div class="metric"><span>JavaScript</span><span class="metric-bar"><i style="--value:92%"></i></span><strong>92</strong></div>
+        <div class="metric"><span>UI / UX</span><span class="metric-bar"><i style="--value:88%"></i></span><strong>88</strong></div>
+        <div class="metric"><span>Performance</span><span class="metric-bar"><i style="--value:85%"></i></span><strong>85</strong></div>
+      </div>
+    </section>
+
+    <section class="finale"><div class="finale-inner"><small>RESPONSE / LIVE CURRENT</small><h2>进入<br>数字虚空</h2><button class="connect" type="button" data-connect>Connect</button></div></section>
+  </main>
+  <footer class="footer" data-cxd-node="footer.status"><span>2026 / Circuit complete</span><span>NEON VOID / DARK MATTER</span></footer>
+  <i class="grain" aria-hidden="true"></i>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true"><div class="modal-card"><button class="modal-close" id="close-modal" type="button" aria-label="Close">×</button><h2 id="modal-title">连接已建立</h2><p>NEON VOID / Circuit online</p></div></div>
+  <script>
+    const power = document.getElementById("power");
+    const modal = document.getElementById("modal");
+    const closeModal = document.getElementById("close-modal");
+    const openModal = () => { modal.setAttribute("aria-hidden", "false"); closeModal.focus(); };
+    const hideModal = () => modal.setAttribute("aria-hidden", "true");
+    power.addEventListener("click", () => { const on=power.getAttribute("aria-pressed")==="true"; power.setAttribute("aria-pressed",String(!on)); document.body.classList.toggle("is-dimmed",on); });
+    document.querySelectorAll("[data-scroll]").forEach((button)=>button.addEventListener("click",()=>document.querySelector(button.dataset.scroll).scrollIntoView({behavior:"smooth"})));
+    document.getElementById("connect").addEventListener("click",openModal); document.querySelector("[data-connect]").addEventListener("click",openModal);
+    closeModal.addEventListener("click",hideModal); modal.addEventListener("click",(event)=>{if(event.target===modal)hideModal();});
+    addEventListener("keydown",(event)=>{if(event.key==="Escape")hideModal();});
+    addEventListener("pointermove",(event)=>{document.documentElement.style.setProperty("--gx",`${(event.clientX/innerWidth-.5)*18}px`);document.documentElement.style.setProperty("--gy",`${(event.clientY/innerHeight-.5)*18}px`);},{passive:true});
+    addEventListener("scroll",()=>document.documentElement.style.setProperty("--scroll",String(scrollY)),{passive:true});
+    addEventListener("resize",()=>document.documentElement.style.setProperty("--vw",`${innerWidth}px`),{passive:true});
+  </script>
+</body>
+</html>

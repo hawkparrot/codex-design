@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "blocking": [],
+  "warnings": [],
+  "evidence": {
+    "artifact": "canvas.html",
+    "viewports": ["1440x900", "390x844"],
+    "states_or_beats": ["browse", "annotate-preview", "annotate-composer", "adjust", "tweaks-simple", "tweaks-pro", "tweaks-code", "directions", "comment-pin", "rollback", "reduced-motion"],
+    "regions": ["full-canvas", "hero.title", "workbench.controls"],
+    "screenshots": [
+      "verification/screenshots/desktop-browse.png",
+      "verification/screenshots/mobile-browse.png",
+      "verification/screenshots/desktop-annotate-preview.png",
+      "verification/screenshots/desktop-annotate-composer.png",
+      "verification/screenshots/desktop-adjust.png",
+      "verification/screenshots/desktop-tweaks-simple.png",
+      "verification/screenshots/desktop-tweaks-pro.png",
+      "verification/screenshots/desktop-tweaks-code.png",
+      "verification/screenshots/desktop-directions.png",
+      "verification/screenshots/desktop-comment-pin.png",
+      "verification/screenshots/desktop-rollback.png",
+      "verification/screenshots/reduced-motion.png"
+    ],
+    "console": "clean",
+    "lint": "clean",
+    "reference_role": "none"
+  },
+  "next_action": "export"
+}

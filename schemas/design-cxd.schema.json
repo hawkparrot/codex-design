@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.design/schemas/design-cxd.schema.json",
+  "$comment": "codex-design-version:0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "surface", "contract", "tokens", "frames", "nodes", "references", "verification"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "schemaVersion", "project", "createdAt", "updatedAt", "revision", "appliedOperations"],
+      "properties": {
+        "schema": { "const": "codex-design.cxd" },
+        "schemaVersion": { "const": "0.1.0" },
+        "project": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "createdAt": { "type": "string", "minLength": 1 },
+        "updatedAt": { "type": "string", "minLength": 1 },
+        "revision": { "type": "integer", "minimum": 0 },
+        "appliedOperations": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["payloadHash", "resultRevision", "diffPath", "artifactHash", "diffHash"],
+            "properties": {
+              "payloadHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "resultRevision": { "type": "integer", "minimum": 1 },
+              "diffPath": {
+                "type": "string",
+                "pattern": "^operations/r[0-9]{4,}-[A-Za-z0-9][A-Za-z0-9._-]*\\.json$"
+              },
+              "artifactHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "diffHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            }
+          }
+        }
+      }
+    },
+    "surface": { "enum": ["web/app", "animation-demo", "deck/document", "hybrid"] },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primarySubject", "compositionIntent", "referenceRole", "handoffTarget"],
+      "properties": {
+        "primarySubject": { "type": "string", "minLength": 1 },
+        "compositionIntent": { "type": "string", "minLength": 1 },
+        "referenceRole": { "enum": ["structural", "asset-only", "mood-only", "none"] },
+        "handoffTarget": { "const": "self-contained-html" }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest"],
+      "properties": { "manifest": { "const": "tokens.json" } }
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "aspectRatio"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+          "type": { "const": "stage" },
+          "aspectRatio": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "frame", "role", "dom"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+          "type": { "enum": ["text", "image", "shape", "component", "chart", "stage", "beat-subject", "control", "group"] },
+          "frame": { "type": "string", "minLength": 1 },
+          "text": { "type": "string" },
+          "role": { "type": "string", "minLength": 1 },
+          "className": { "type": "string" },
+          "bindings": {
+            "type": "object",
+            "maxProperties": 3,
+            "propertyNames": { "enum": ["color", "backgroundColor", "fontSize"] },
+            "additionalProperties": { "type": "string", "minLength": 1 }
+          },
+          "dom": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["selector"],
+            "properties": { "selector": { "type": "string", "minLength": 1 } }
+          }
+        }
+      }
+    },
+    "animation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["durationMs", "qaHooks", "beats"],
+      "properties": {
+        "durationMs": { "type": "number", "exclusiveMinimum": 0 },
+        "qaHooks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["setStep", "play", "pause", "replay"],
+          "properties": {
+            "setStep": { "const": "window.setDemoStep" },
+            "play": { "const": "window.playDemo" },
+            "pause": { "const": "window.pauseDemo" },
+            "replay": { "const": "window.replayDemo" }
+          }
+        },
+        "beats": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "timeMs", "durationMs", "label", "state"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+              "timeMs": { "type": "number", "minimum": 0 },
+              "durationMs": { "type": "number", "exclusiveMinimum": 0 },
+              "label": { "type": "string", "minLength": 1 },
+              "state": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "workspace": { "$ref": "https://codex.design/schemas/workspace.schema.json" },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "role"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+          "path": { "type": "string", "minLength": 1 },
+          "role": { "enum": ["structural", "asset-only", "mood-only", "none"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "report"],
+      "properties": {
+        "status": { "enum": ["not-run", "pass", "fixable", "reject"] },
+        "report": { "const": "verification/report.json" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "surface": { "const": "animation-demo" } } },
+      "then": { "properties": { "animation": true }, "required": ["animation"] }
+    },
+    {
+      "if": { "properties": { "surface": { "const": "web/app" } } },
+      "then": {
+        "properties": { "animation": false, "workspace": true },
+        "required": ["workspace"]
+      },
+      "else": { "properties": { "workspace": false } }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+.worktrees/
+.superpowers/
+.pnpm-store/
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+release/
+dogfood/**/.codex-design/
+.env
+.env.*
+!.env.example
+*.pem
+.DS_Store
+*.tmp

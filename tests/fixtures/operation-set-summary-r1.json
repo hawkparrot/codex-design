@@ -1,0 +1,12 @@
+{
+  "id": "op_smoke_002",
+  "op": "setText",
+  "target": "report.summary",
+  "value": "Portable evidence remains self-contained.",
+  "expectedChange": "Update the report summary",
+  "verification": {
+    "regions": ["report.summary"],
+    "viewports": ["desktop", "mobile"]
+  },
+  "baseRevision": 1
+}

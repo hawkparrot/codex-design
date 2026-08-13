@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.design/schemas/operation.schema.json",
+  "$comment": "codex-design-version:0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "op", "target", "value", "expectedChange", "verification"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "op": { "enum": ["setText", "setClass", "setStyleToken", "setTiming"] },
+    "target": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "path": { "type": "string", "minLength": 1 },
+    "value": { "anyOf": [{ "type": "string" }, { "type": "number" }] },
+    "reason": { "type": "string" },
+    "expectedChange": { "type": "string", "minLength": 1 },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["regions", "viewports"],
+      "properties": {
+        "regions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "viewports": { "type": "array", "minItems": 1, "items": { "enum": ["desktop", "mobile"] }, "uniqueItems": true }
+      }
+    },
+    "baseRevision": { "type": "integer", "minimum": 0 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "op": { "enum": ["setText", "setClass"] } } },
+      "then": { "properties": { "path": false, "value": { "type": "string" } } }
+    },
+    {
+      "if": { "properties": { "op": { "const": "setStyleToken" } } },
+      "then": { "required": ["path"], "properties": { "path": true, "value": { "type": "string" } } }
+    },
+    {
+      "if": { "properties": { "op": { "const": "setTiming" } } },
+      "then": { "required": ["path"], "properties": { "path": { "enum": ["timeMs", "durationMs"] }, "value": { "type": "number" } } }
+    },
+    {
+      "if": {
+        "properties": { "op": { "const": "setTiming" }, "path": { "const": "timeMs" } },
+        "required": ["op", "path"]
+      },
+      "then": { "properties": { "value": { "type": "number", "minimum": 0 } } }
+    },
+    {
+      "if": {
+        "properties": { "op": { "const": "setTiming" }, "path": { "const": "durationMs" } },
+        "required": ["op", "path"]
+      },
+      "then": { "properties": { "value": { "type": "number", "exclusiveMinimum": 0 } } }
+    }
+  ]
+}

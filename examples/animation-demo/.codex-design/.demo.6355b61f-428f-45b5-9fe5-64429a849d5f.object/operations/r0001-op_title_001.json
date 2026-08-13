@@ -1,0 +1,52 @@
+{
+  "operation": {
+    "id": "op_title_001",
+    "op": "setText",
+    "target": "hero.title",
+    "value": "See the learning signal before the lesson ends",
+    "expectedChange": "Only the hero title changes",
+    "verification": {
+      "regions": [
+        "hero.title",
+        "report.sheet"
+      ],
+      "viewports": [
+        "desktop",
+        "mobile"
+      ]
+    },
+    "baseRevision": 0
+  },
+  "payloadHash": "737d7d39b88989bd7ed3ca58a10af5f3a6b25a416bb3923e923e2d94d36ad4fe",
+  "fromRevision": 0,
+  "toRevision": 1,
+  "before": {
+    "id": "hero.title",
+    "type": "text",
+    "frame": "stage.main",
+    "text": "Learning evidence, folded into one report",
+    "role": "beat-headline",
+    "bindings": {
+      "color": "color.text",
+      "fontSize": "type.display"
+    },
+    "dom": {
+      "selector": "[data-cxd-node='hero.title']"
+    }
+  },
+  "after": {
+    "id": "hero.title",
+    "type": "text",
+    "frame": "stage.main",
+    "text": "See the learning signal before the lesson ends",
+    "role": "beat-headline",
+    "bindings": {
+      "color": "color.text",
+      "fontSize": "type.display"
+    },
+    "dom": {
+      "selector": "[data-cxd-node='hero.title']"
+    }
+  },
+  "artifactHash": "7f0651d1bf1d0f20413d4dc3b1cab980e2e050370f836a50f6c0d034ed307452"
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.design/schemas/generate-request.schema.json",
+  "$comment": "codex-design-version:0.1.0",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "schemaVersion", "project", "projectRevision", "createdAt", "design", "target", "direction", "gate", "report", "operations"],
+  "properties": {
+    "schema": { "const": "codex-design.generate-request" },
+    "schemaVersion": { "const": "0.1.0" },
+    "project": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "projectRevision": { "type": "integer", "minimum": 0 },
+    "createdAt": { "type": "string", "minLength": 1 },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "hash"],
+      "properties": {
+        "path": { "const": "design.cxd.json" },
+        "hash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "baselineHash", "currentHash"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^/[^\\u0000]*$" },
+        "baselineHash": { "$ref": "#/$defs/hash" },
+        "currentHash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourcePath", "sourceHash", "artifactPath", "artifactHash"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "status": { "const": "approved" },
+        "sourcePath": { "$ref": "#/$defs/relativePath" },
+        "sourceHash": { "$ref": "#/$defs/hash" },
+        "artifactPath": { "$ref": "#/$defs/relativePath" },
+        "artifactHash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "path", "hash"],
+      "properties": {
+        "status": { "const": "pass" },
+        "path": { "const": "verification/design-gate.json" },
+        "hash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "hash"],
+      "properties": {
+        "path": { "const": "verification/report.json" },
+        "hash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "hash"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "path": { "$ref": "#/$defs/relativePath" },
+        "hash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "diffPath", "diffHash"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "diffPath": { "$ref": "#/$defs/relativePath" },
+          "diffHash": { "$ref": "#/$defs/hash" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "type": "object",
+            "properties": { "status": { "const": "approved" } },
+            "required": ["status"]
+          }
+        },
+        "required": ["direction"]
+      },
+      "then": {
+        "properties": { "snapshot": { "$ref": "#/properties/snapshot" } },
+        "required": ["snapshot"]
+      }
+    }
+  ]
+}

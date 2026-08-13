@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1.0",
+  "project_revision": 1,
+  "artifact_hash": "d94b46e6f2a7c6dcc27a0d1ba151473136777dae2cc07e8527f41fa2db1092d5",
+  "report_hash": "893e4564c9057a37b0fc927a2cb256d6f46018f4cd1353ccc3b351f94f44df42",
+  "evidence_digest": "dd871853b03028082c88707a26ff4a0d6c3df6d8a324b8b6374bcef589e61195",
+  "status": "pass",
+  "blocking": [],
+  "warnings": [],
+  "evidence": {
+    "artifact": "canvas.html",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "states_or_beats": [
+      "poster",
+      "evidence",
+      "fold",
+      "final",
+      "pause",
+      "replay",
+      "reduced-motion"
+    ],
+    "regions": [
+      "full-stage",
+      "report.sheet",
+      "report.summary"
+    ],
+    "screenshots": [
+      "verification/screenshots/desktop-poster.png",
+      "verification/screenshots/desktop-evidence.png",
+      "verification/screenshots/desktop-fold.png",
+      "verification/screenshots/desktop-final.png",
+      "verification/screenshots/mobile-final.png",
+      "verification/screenshots/material-report-sheet.png",
+      "verification/screenshots/dense-report-summary.png",
+      "verification/screenshots/reduced-motion.png"
+    ],
+    "console": "clean",
+    "lint": "clean",
+    "reference_role": "none"
+  },
+  "next_action": "export"
+}

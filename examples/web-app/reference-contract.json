@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "cool-page/index.html",
+  "capturedAt": "2026-07-16T23:50:00+08:00",
+  "target": {
+    "absolutePath": "/Users/example/Desktop/cool-page/index.html",
+    "sha256": "4f5773b1735d38606989a28ed06b6ace607c7a1ab98d4cfafbe8857252a34e4c",
+    "bytes": 8229459,
+    "lines": 1205,
+    "remoteAssets": [],
+    "embeddedAssets": {
+      "count": 5,
+      "mimeTypes": [
+        "image/svg+xml",
+        "image/png"
+      ],
+      "policy": "Inventory only. Embedded binary payloads are intentionally not copied into Git."
+    }
+  },
+  "brand": {
+    "name": "NEON VOID",
+    "semantics": [
+      "high-energy digital studio",
+      "dark spatial field",
+      "visible live-current response",
+      "bilingual technical editorial voice"
+    ],
+    "preserve": [
+      "NEON VOID identity",
+      "motion, depth, and response as the three central ideas",
+      "capability metrics",
+      "interactive power state",
+      "connect confirmation"
+    ],
+    "redesign": [
+      "macro composition",
+      "type system",
+      "material language",
+      "motion choreography",
+      "section rhythm"
+    ]
+  },
+  "content": {
+    "outline": [
+      "Navigation: NEON VOID / Motion / Depth / Response / Power",
+      "Hero: NEON VOID / circuit / 01 / 05",
+      "Scene 01: 极速 动效 / Motion / light persistence / Ignition",
+      "Scene 02: 沉浸 视觉 / Depth / reflected space / Reflection",
+      "Scene 03: 深度 交互 / Response / live current / Response field",
+      "Capability matrix: HTML / CSS 95, JavaScript 92, UI / UX 88, Performance 85",
+      "Finale: 进入 数字虚空 / Connect",
+      "Footer: 2026 / Circuit complete",
+      "Modal: 连接已建立 / NEON VOID / Circuit online"
+    ],
+    "retainedCopy": [
+      "NEON VOID",
+      "Motion",
+      "Depth",
+      "Response",
+      "HTML / CSS",
+      "JavaScript",
+      "UI / UX",
+      "Performance",
+      "Connect"
+    ]
+  },
+  "interactions": {
+    "events": [
+      "pointermove",
+      "pointerleave",
+      "click",
+      "keydown",
+      "scroll",
+      "resize"
+    ],
+    "hooks": [
+      "power",
+      "connect",
+      "close-modal",
+      "data-scroll",
+      "data-parallax",
+      "response-field",
+      "response-svg"
+    ],
+    "functions": [
+      "power state toggle",
+      "anchor and button scrolling",
+      "pointer-responsive field",
+      "scroll-responsive spatial motion",
+      "connect modal open and close",
+      "Escape closes modal"
+    ]
+  },
+  "directionContract": {
+    "stableNodes": [
+      "nav.brand",
+      "nav.primary",
+      "hero.eyebrow",
+      "hero.title",
+      "hero.body",
+      "hero.primary",
+      "hero.secondary",
+      "field.primary",
+      "section.manifesto",
+      "section.details",
+      "footer.status"
+    ],
+    "motion": {
+      "continuousLoopsMinimum": 2,
+      "highIntensityMomentsMinimum": 3,
+      "reducedMotionRequired": true
+    },
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ]
+  }
+}

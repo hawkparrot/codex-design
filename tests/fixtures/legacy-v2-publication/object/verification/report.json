@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "0.1.0",
+  "surface": "web/app",
+  "projectRevision": 5,
+  "artifactHash": "d7f0d2ea6cb6ee5c79b15a5adb05978a92ed631cd20606e4bcf471d0932070f1",
+  "status": "pass",
+  "blocking": [],
+  "warnings": [],
+  "evidence": {
+    "artifact": "canvas.html",
+    "viewports": ["1440x900", "390x844"],
+    "statesOrBeats": [
+      "browse",
+      "annotate-preview",
+      "annotate-composer",
+      "adjust",
+      "tweaks-simple",
+      "tweaks-pro",
+      "tweaks-code",
+      "directions",
+      "comment-pin",
+      "rollback",
+      "reduced-motion"
+    ],
+    "regions": ["full-canvas", "hero.title", "workbench.controls"],
+    "screenshots": [
+      "verification/screenshots/desktop-browse.png",
+      "verification/screenshots/mobile-browse.png",
+      "verification/screenshots/desktop-annotate-preview.png",
+      "verification/screenshots/desktop-annotate-composer.png",
+      "verification/screenshots/desktop-adjust.png",
+      "verification/screenshots/desktop-tweaks-simple.png",
+      "verification/screenshots/desktop-tweaks-pro.png",
+      "verification/screenshots/desktop-tweaks-code.png",
+      "verification/screenshots/desktop-directions.png",
+      "verification/screenshots/desktop-comment-pin.png",
+      "verification/screenshots/desktop-rollback.png",
+      "verification/screenshots/reduced-motion.png"
+    ],
+    "console": "clean",
+    "lint": "clean",
+    "referenceRole": "none"
+  },
+  "nextAction": "export"
+}

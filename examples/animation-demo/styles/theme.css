@@ -1,0 +1,14 @@
+:root {
+  --color-background: #f4efe4;
+  --color-text: #20211f;
+  --color-accent: #a45e42;
+  --space-stage-padding: 32px;
+}
+
+.report-shell {
+  border-radius: 24px;
+}
+
+.evidence-row {
+  display: grid;
+}

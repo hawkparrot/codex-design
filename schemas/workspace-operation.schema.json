@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.design/schemas/workspace-operation.schema.json",
+  "$comment": "codex-design-version:0.1.0",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["regions", "viewports"],
+      "properties": {
+        "regions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1, "maxLength": 200 } },
+        "viewports": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["desktop", "mobile"] } }
+      }
+    },
+    "baseProperties": {
+      "id": { "$ref": "#/$defs/id" },
+      "target": { "$ref": "#/$defs/id" },
+      "reason": { "type": "string", "maxLength": 2000 },
+      "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+      "verification": { "$ref": "#/$defs/verification" },
+      "baseRevision": { "type": "integer", "minimum": 0 }
+    },
+    "commentValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["directionId", "target", "text", "proposedAdjustments"],
+      "properties": {
+        "directionId": { "$ref": "#/$defs/id" },
+        "target": { "$ref": "https://codex.design/schemas/workspace.schema.json#/$defs/commentTarget" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "proposedAdjustments": {
+          "type": "array",
+          "maxItems": 24,
+          "items": { "$ref": "https://codex.design/schemas/workspace.schema.json#/$defs/adjustment" }
+        }
+      }
+    },
+    "claimValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claimId"],
+      "properties": { "claimId": { "$ref": "#/$defs/id" } }
+    },
+    "resolution": { "type": "string", "minLength": 1, "maxLength": 500 }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "value", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "reviseDirection" }, "target": { "$ref": "#/$defs/id" },
+        "value": {
+          "type": "object", "additionalProperties": false, "required": ["sourceHash"],
+          "properties": { "sourceHash": { "$ref": "#/$defs/hash" } }
+        },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "value", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "addDirection" }, "target": { "$ref": "#/$defs/id" },
+        "value": {
+          "type": "object", "additionalProperties": false, "required": ["name", "sourceHash"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "sourceHash": { "$ref": "#/$defs/hash" }
+          }
+        },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "selectDirection" }, "target": { "$ref": "#/$defs/id" },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "value", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "setDirectionStatus" }, "target": { "$ref": "#/$defs/id" },
+        "value": { "enum": ["draft", "selected", "frozen"] },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "value", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "addComment" }, "target": { "$ref": "#/$defs/id" },
+        "value": { "$ref": "#/$defs/commentValue" },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "value", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "resolveComment" }, "target": { "$ref": "#/$defs/id" },
+        "value": {
+          "type": "object", "additionalProperties": false, "required": ["resolution"],
+          "properties": {
+            "claimId": { "$ref": "#/$defs/id" },
+            "resolution": { "$ref": "#/$defs/resolution" },
+            "operationIds": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/id" }
+            }
+          }
+        },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "value", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "claimComment" }, "target": { "$ref": "#/$defs/id" },
+        "value": {
+          "type": "object", "additionalProperties": false, "required": ["claimId", "leaseMs"],
+          "properties": { "claimId": { "$ref": "#/$defs/id" }, "leaseMs": { "type": "integer", "minimum": 1000, "maximum": 300000 } }
+        },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "value", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "releaseComment" }, "target": { "$ref": "#/$defs/id" },
+        "value": { "$ref": "#/$defs/claimValue" },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "value", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "requestCommentInput" }, "target": { "$ref": "#/$defs/id" },
+        "value": {
+          "type": "object", "additionalProperties": false, "required": ["claimId", "reason"],
+          "properties": { "claimId": { "$ref": "#/$defs/id" }, "reason": { "$ref": "#/$defs/resolution" } }
+        },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "reopenComment" }, "target": { "$ref": "#/$defs/id" },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "directionId", "value", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "adjustNode" }, "target": { "$ref": "#/$defs/id" },
+        "directionId": { "$ref": "#/$defs/id" },
+        "value": { "type": "array", "minItems": 1, "maxItems": 24, "items": { "$ref": "https://codex.design/schemas/workspace.schema.json#/$defs/adjustment" } },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "label", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "createSnapshot" }, "target": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "rollbackSnapshot" }, "target": { "$ref": "#/$defs/id" },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "target", "value", "expectedChange", "verification", "baseRevision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "op": { "const": "requestGeneration" }, "target": { "$ref": "#/$defs/id" },
+        "value": {
+          "type": "object", "additionalProperties": false, "required": ["targetPath", "baselineHash"],
+          "properties": { "targetPath": { "type": "string", "minLength": 1, "maxLength": 4096 }, "baselineHash": { "$ref": "#/$defs/hash" } }
+        },
+        "reason": { "type": "string", "maxLength": 2000 }, "expectedChange": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "verification": { "$ref": "#/$defs/verification" }, "baseRevision": { "type": "integer", "minimum": 0 }
+      }
+    }
+  ]
+}

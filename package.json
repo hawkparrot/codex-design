@@ -1,0 +1,36 @@
+{
+  "name": "codex-design",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "codex-design": "./dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:e2e": "npm run build && vitest run tests/e2e",
+    "codex-design": "tsc -p tsconfig.json && node dist/cli.js",
+    "verify:example": "tsc -p tsconfig.json && node dist/cli.js verify examples/animation-demo/.codex-design/demo",
+    "package:plugin": "npm run build && node scripts/build-plugin.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "parse5": "8.0.1",
+    "postcss": "8.5.20",
+    "postcss-value-parser": "4.2.0",
+    "srcset": "5.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "@types/node": "20.19.43",
+    "tsx": "4.23.1",
+    "typescript": "7.0.2",
+    "vitest": "4.1.10"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "codex-design.publication",
+  "schemaVersion": "0.1.0",
+  "status": "complete",
+  "project": "demo",
+  "publicationId": "6355b61f-428f-45b5-9fe5-64429a849d5f",
+  "inputDigest": "1eb4820dde3c976f69d429734b29387bffedd794a546c7ee215c3b62ba43c294",
+  "entries": [
+    {
+      "path": "assets",
+      "type": "directory"
+    },
+    {
+      "path": "assets/assets-logo.svg",
+      "type": "file",
+      "hash": "f320341c71680f59de4b9e9e3070ced257a23900783196f503071e42408bce41"
+    },
+    {
+      "path": "canvas.html",
+      "type": "file",
+      "hash": "d94b46e6f2a7c6dcc27a0d1ba151473136777dae2cc07e8527f41fa2db1092d5"
+    },
+    {
+      "path": "components.json",
+      "type": "file",
+      "hash": "5928e8209675d901584e8dbe8d97e599162bd6b3cdc2e8cfde57f0a5e8ad21d7"
+    },
+    {
+      "path": "design.cxd.json",
+      "type": "file",
+      "hash": "c2b4f1b45705febe23c776d2fa3e77353ff8997d3acee43c14094196fc25e8c8"
+    },
+    {
+      "path": "operations",
+      "type": "directory"
+    },
+    {
+      "path": "operations/r0001-op_title_001.json",
+      "type": "file",
+      "hash": "f820d48a3f21605bccc42d1f87c0f429ccf60bb90beec8885aeb68d376a432c4"
+    },
+    {
+      "path": "request.md",
+      "type": "file",
+      "hash": "d5f1bf3e9f5ff93335e1df8a19c4d9f794e110e54112cd11c0f28c7e71838ae2"
+    },
+    {
+      "path": "tokens.json",
+      "type": "file",
+      "hash": "bf0a9654cd8075ed538b64052c5be17480094d7a66d398d7ecc320f7837c9e89"
+    },
+    {
+      "path": "verification",
+      "type": "directory"
+    },
+    {
+      "path": "verification/design-gate.json",
+      "type": "file",
+      "hash": "b5abf0165303ea478ff7b92048c3ce2807724416202b6c93deb58c6e41b693a7"
+    },
+    {
+      "path": "verification/report.json",
+      "type": "file",
+      "hash": "893e4564c9057a37b0fc927a2cb256d6f46018f4cd1353ccc3b351f94f44df42"
+    },
+    {
+      "path": "verification/screenshots",
+      "type": "directory"
+    },
+    {
+      "path": "verification/screenshots/dense-report-summary.png",
+      "type": "file",
+      "hash": "00a2a6b0a32c65663de534a3d0670f9e398dceb13bc110c13f463679323a3e72"
+    },
+    {
+      "path": "verification/screenshots/desktop-evidence.png",
+      "type": "file",
+      "hash": "3ba2211fd405ede53f7fd9fd2adcac519380792f8319e72772aa09dd2742f950"
+    },
+    {
+      "path": "verification/screenshots/desktop-final.png",
+      "type": "file",
+      "hash": "922a3610b6b2402cd47bc216bec9bb8b9718eafa20cb198ea6a57c4866b0eaa5"
+    },
+    {
+      "path": "verification/screenshots/desktop-fold.png",
+      "type": "file",
+      "hash": "069bff1b6609098fd2acfe8926af1009352e3766a6f890d03c3462f6b9626052"
+    },
+    {
+      "path": "verification/screenshots/desktop-poster.png",
+      "type": "file",
+      "hash": "c83f5e5e7560ba435bde3395bed639dede3394dcfc6245e345a56b8ebeb08ab7"
+    },
+    {
+      "path": "verification/screenshots/material-report-sheet.png",
+      "type": "file",
+      "hash": "b64a58c4c04fea0d60d25cc5427bb4b036b2314e090dcbe5676f78fcb2ce28d6"
+    },
+    {
+      "path": "verification/screenshots/mobile-final.png",
+      "type": "file",
+      "hash": "fe830fb5ed2a2f570257c02507c0f196d9b596d9e8cf1aa1a97eb8e562c76048"
+    },
+    {
+      "path": "verification/screenshots/reduced-motion.png",
+      "type": "file",
+      "hash": "069bff1b6609098fd2acfe8926af1009352e3766a6f890d03c3462f6b9626052"
+    }
+  ]
+}

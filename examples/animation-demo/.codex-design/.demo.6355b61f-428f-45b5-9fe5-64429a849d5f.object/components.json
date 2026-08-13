@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "0.1.0",
+  "classes": [
+    {
+      "name": "evidence-row",
+      "sourcePath": "styles/theme.css"
+    },
+    {
+      "name": "report-shell",
+      "sourcePath": "styles/theme.css"
+    }
+  ]
+}

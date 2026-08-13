@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.design/schemas/design-gate.schema.json",
+  "$comment": "codex-design-version:0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_revision",
+    "artifact_hash",
+    "report_hash",
+    "evidence_digest",
+    "status",
+    "blocking",
+    "warnings",
+    "evidence",
+    "next_action"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "project_revision": { "type": "integer", "minimum": 0 },
+    "artifact_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "report_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "evidence_digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "status": { "const": "pass" },
+    "blocking": {
+      "type": "array",
+      "maxItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate", "target", "issue", "fix"],
+        "properties": {
+          "gate": { "enum": ["runtime", "layout", "reference", "taste", "surface", "delivery"] },
+          "target": { "type": "string", "minLength": 1 },
+          "issue": { "type": "string", "minLength": 1 },
+          "fix": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate", "issue"],
+        "properties": {
+          "gate": { "enum": ["runtime", "layout", "reference", "taste", "surface", "delivery"] },
+          "issue": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact",
+        "viewports",
+        "states_or_beats",
+        "regions",
+        "screenshots",
+        "console",
+        "lint",
+        "reference_role"
+      ],
+      "properties": {
+        "artifact": { "const": "canvas.html" },
+        "viewports": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            { "const": "1440x900" },
+            { "const": "390x844" }
+          ],
+          "items": false
+        },
+        "states_or_beats": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "regions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "screenshots": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "console": { "const": "clean" },
+        "lint": { "const": "clean" },
+        "reference_role": { "enum": ["structural", "asset-only", "mood-only", "none"] }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "states_or_beats": {
+              "type": "array",
+              "minItems": 7,
+              "maxItems": 7,
+              "prefixItems": [
+                { "const": "poster" },
+                { "const": "evidence" },
+                { "const": "fold" },
+                { "const": "final" },
+                { "const": "pause" },
+                { "const": "replay" },
+                { "const": "reduced-motion" }
+              ],
+              "items": false
+            },
+            "regions": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                { "const": "full-stage" },
+                { "const": "report.sheet" },
+                { "const": "report.summary" }
+              ],
+              "items": false
+            },
+            "screenshots": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "prefixItems": [
+                { "const": "verification/screenshots/desktop-poster.png" },
+                { "const": "verification/screenshots/desktop-evidence.png" },
+                { "const": "verification/screenshots/desktop-fold.png" },
+                { "const": "verification/screenshots/desktop-final.png" },
+                { "const": "verification/screenshots/mobile-final.png" },
+                { "const": "verification/screenshots/material-report-sheet.png" },
+                { "const": "verification/screenshots/dense-report-summary.png" },
+                { "const": "verification/screenshots/reduced-motion.png" }
+              ],
+              "items": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "states_or_beats": {
+              "type": "array",
+              "minItems": 11,
+              "maxItems": 11,
+              "prefixItems": [
+                { "const": "browse" },
+                { "const": "annotate-preview" },
+                { "const": "annotate-composer" },
+                { "const": "adjust" },
+                { "const": "tweaks-simple" },
+                { "const": "tweaks-pro" },
+                { "const": "tweaks-code" },
+                { "const": "directions" },
+                { "const": "comment-pin" },
+                { "const": "rollback" },
+                { "const": "reduced-motion" }
+              ],
+              "items": false
+            },
+            "regions": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                { "const": "full-canvas" },
+                { "const": "hero.title" },
+                { "const": "workbench.controls" }
+              ],
+              "items": false
+            },
+            "screenshots": {
+              "type": "array",
+              "minItems": 12,
+              "maxItems": 12,
+              "prefixItems": [
+                { "const": "verification/screenshots/desktop-browse.png" },
+                { "const": "verification/screenshots/mobile-browse.png" },
+                { "const": "verification/screenshots/desktop-annotate-preview.png" },
+                { "const": "verification/screenshots/desktop-annotate-composer.png" },
+                { "const": "verification/screenshots/desktop-adjust.png" },
+                { "const": "verification/screenshots/desktop-tweaks-simple.png" },
+                { "const": "verification/screenshots/desktop-tweaks-pro.png" },
+                { "const": "verification/screenshots/desktop-tweaks-code.png" },
+                { "const": "verification/screenshots/desktop-directions.png" },
+                { "const": "verification/screenshots/desktop-comment-pin.png" },
+                { "const": "verification/screenshots/desktop-rollback.png" },
+                { "const": "verification/screenshots/reduced-motion.png" }
+              ],
+              "items": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "states_or_beats": {
+              "type": "array",
+              "minItems": 20,
+              "maxItems": 20,
+              "prefixItems": [
+                { "const": "browse" },
+                { "const": "annotate-preview" },
+                { "const": "annotate-composer" },
+                { "const": "adjust" },
+                { "const": "tweaks-simple" },
+                { "const": "tweaks-pro" },
+                { "const": "tweaks-code" },
+                { "const": "directions" },
+                { "const": "comment-pin" },
+                { "const": "rollback" },
+                { "const": "reduced-motion" },
+                { "const": "activity-open" },
+                { "const": "feedback-pending" },
+                { "const": "feedback-processing" },
+                { "const": "feedback-needs-input" },
+                { "const": "verification-waiting" },
+                { "const": "verification-running" },
+                { "const": "verification-pass" },
+                { "const": "verification-fail" },
+                { "const": "handoff-ready" }
+              ],
+              "items": false
+            },
+            "regions": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                { "const": "full-canvas" },
+                { "const": "hero.title" },
+                { "const": "workbench.controls" }
+              ],
+              "items": false
+            },
+            "screenshots": {
+              "type": "array",
+              "minItems": 22,
+              "maxItems": 22,
+              "prefixItems": [
+                { "const": "verification/screenshots/desktop-browse.png" },
+                { "const": "verification/screenshots/mobile-browse.png" },
+                { "const": "verification/screenshots/desktop-annotate-preview.png" },
+                { "const": "verification/screenshots/desktop-annotate-composer.png" },
+                { "const": "verification/screenshots/desktop-adjust.png" },
+                { "const": "verification/screenshots/desktop-tweaks-simple.png" },
+                { "const": "verification/screenshots/desktop-tweaks-pro.png" },
+                { "const": "verification/screenshots/desktop-tweaks-code.png" },
+                { "const": "verification/screenshots/desktop-directions.png" },
+                { "const": "verification/screenshots/desktop-comment-pin.png" },
+                { "const": "verification/screenshots/desktop-rollback.png" },
+                { "const": "verification/screenshots/reduced-motion.png" },
+                { "const": "verification/screenshots/desktop-activity-open.png" },
+                { "const": "verification/screenshots/mobile-activity-open.png" },
+                { "const": "verification/screenshots/desktop-feedback-pending.png" },
+                { "const": "verification/screenshots/desktop-feedback-processing.png" },
+                { "const": "verification/screenshots/desktop-feedback-needs-input.png" },
+                { "const": "verification/screenshots/desktop-verification-waiting.png" },
+                { "const": "verification/screenshots/desktop-verification-running.png" },
+                { "const": "verification/screenshots/desktop-verification-pass.png" },
+                { "const": "verification/screenshots/desktop-verification-fail.png" },
+                { "const": "verification/screenshots/desktop-handoff-ready.png" }
+              ],
+              "items": false
+            }
+          }
+        }
+      ]
+    },
+    "next_action": { "const": "export" }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.design/schemas/verification-intent.schema.json",
+  "$comment": "codex-design-version:0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "project",
+    "projectRevision",
+    "directionId",
+    "directionRevision",
+    "sourceHash",
+    "artifactHash",
+    "createdAt"
+  ],
+  "properties": {
+    "schema": { "const": "codex-design.verification-intent" },
+    "project": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "projectRevision": { "type": "integer", "minimum": 0 },
+    "directionId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "directionRevision": { "type": "integer", "minimum": 0 },
+    "sourceHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "artifactHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "createdAt": { "type": "string", "minLength": 1 }
+  }
+}

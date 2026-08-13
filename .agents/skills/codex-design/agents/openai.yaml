@@ -1,0 +1,8 @@
+interface:
+  display_name: "Codex Design"
+  short_description: "Draft focused, editable local web designs"
+  brand_color: "#315F5B"
+  default_prompt: "Use $codex-design to build a draft-first local design with one dominant visual, a positive direction contract, explicit verification, and a manual Codex handoff."
+
+policy:
+  allow_implicit_invocation: true

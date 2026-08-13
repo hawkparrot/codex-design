@@ -1,0 +1,12 @@
+{
+  "id": "op_smoke_001",
+  "op": "setText",
+  "target": "hero.title",
+  "value": "Portable patched headline",
+  "expectedChange": "Update the hero title",
+  "verification": {
+    "regions": ["hero.title"],
+    "viewports": ["desktop", "mobile"]
+  },
+  "baseRevision": 0
+}

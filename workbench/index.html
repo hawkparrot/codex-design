@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="cxd-session" content="">
+  <title>Codex Design</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Cpath d='M9 10h14v12H9z' fill='none' stroke='%23f05b36' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-mode="browse">
+  <header class="topbar" aria-label="Workbench toolbar">
+    <div class="brand-cluster">
+      <a class="brand project-label" href="#canvas-stage" aria-label="Codex Design canvas" data-project-label>Project</a>
+      <span class="project-separator" aria-hidden="true">·</span>
+      <span class="local-revision" data-testid="local-revision">Local r—</span>
+      <span class="toolbar-separator" aria-hidden="true"></span>
+      <button class="toolbar-button activity-trigger" type="button" data-testid="activity-trigger" aria-expanded="false" aria-controls="activity-drawer">
+        <span>Activity</span>
+        <strong data-activity-count>0</strong>
+      </button>
+      <button class="toolbar-button direction-trigger" type="button" data-testid="direction-trigger" aria-expanded="false" aria-controls="direction-drawer" hidden>
+        <span data-direction-label>Directions</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 6 3 3 3-3"/></svg>
+      </button>
+    </div>
+
+    <div class="breakpoint-switch" role="group" aria-label="Canvas breakpoint">
+      <button class="breakpoint-button" type="button" data-breakpoint-button="desktop" aria-pressed="true">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1.4"/><path d="M6 14h4M8 11v3"/></svg>
+        <span>Desktop</span>
+      </button>
+      <button class="breakpoint-button" type="button" data-breakpoint-button="mobile" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="2" width="6" height="12" rx="1.5"/><path d="M7.25 4h1.5M7.5 12h1"/></svg>
+        <span>Mobile</span>
+      </button>
+    </div>
+
+    <div class="toolbar-actions">
+      <button class="toolbar-button mode-button" type="button" data-testid="annotate-toggle" aria-pressed="false">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 12.8-.8 2.5 2.5-.8L14 6.2 11.8 4 4 12.8Z"/><path d="m10.8 5 2.2 2.2"/></svg>
+        <span>Annotate</span>
+      </button>
+      <span class="watcher-connected" data-testid="watcher-connected" hidden>
+        <span class="watcher-dot" data-watcher-dot aria-hidden="true"></span>
+        <span class="watcher-label">Codex connected</span>
+      </span>
+      <span class="save-status" aria-live="polite">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m5.5 8 1.6 1.7 3.5-3.6"/></svg>
+        <span data-save-label>Saved locally</span>
+      </span>
+      <button class="verification-button" type="button" data-testid="verification-action" aria-describedby="verification-action-description">
+        <span data-verification-label>Run verification</span>
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 9 3 3 7-7"/></svg>
+      </button>
+      <span class="visually-hidden" id="verification-action-description" data-verification-description>Publish the exact current verification intent</span>
+      <button class="generate-button" type="button" data-testid="handoff-action" aria-describedby="handoff-action-description" hidden>
+        <span data-handoff-label>Hand off to Codex</span>
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 5l4 4-4 4"/></svg>
+      </button>
+      <span class="visually-hidden" id="handoff-action-description" data-handoff-description>Checking handoff readiness</span>
+    </div>
+  </header>
+
+  <main class="workspace" id="canvas-stage">
+    <section class="canvas-stage" aria-label="Design canvas">
+      <div class="canvas-viewport" data-testid="canvas-viewport" data-breakpoint="desktop">
+        <iframe
+          title="Selected design direction"
+          data-testid="canvas-frame"
+          sandbox="allow-scripts"
+          referrerpolicy="no-referrer"
+        ></iframe>
+        <div class="canvas-loading" data-canvas-loading role="status">Loading canvas</div>
+        <div class="comment-layer" data-comment-layer aria-label="Canvas comments"></div>
+      </div>
+    </section>
+
+    <section class="control-preview" data-testid="control-preview" data-visible="false" aria-live="polite">
+      <header>
+        <span class="preview-type" data-preview-type>component</span>
+        <strong data-preview-node>Recognized target</strong>
+      </header>
+      <dl>
+        <div><dt>Bounds</dt><dd data-preview-bounds>—</dd></div>
+        <div><dt>Role</dt><dd data-preview-role>—</dd></div>
+        <div><dt>Layout</dt><dd data-preview-layout>—</dd></div>
+        <div><dt>Tokens</dt><dd data-preview-tokens>—</dd></div>
+      </dl>
+      <footer>
+        <button type="button" data-preview-comment>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4.5h12v8H8l-3.5 2v-2H3z"/></svg>
+          Comment
+        </button>
+        <button type="button" data-preview-adjust>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/><circle cx="6" cy="5" r="1.5"/><circle cx="12" cy="9" r="1.5"/><circle cx="8" cy="13" r="1.5"/></svg>
+          Adjust
+        </button>
+      </footer>
+    </section>
+
+    <button class="drawer-scrim" type="button" data-drawer-scrim aria-label="Close open panel" tabindex="-1"></button>
+
+    <aside class="drawer left-drawer activity-drawer" id="activity-drawer" data-testid="activity-drawer" data-open="false" aria-hidden="true" aria-label="Project activity" inert>
+      <header class="drawer-header">
+        <div>
+          <p class="drawer-kicker">Activity</p>
+          <h2>Authoritative local changes</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-left aria-label="Close activity">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m5 5 8 8M13 5l-8 8"/></svg>
+        </button>
+      </header>
+      <ol class="activity-list" data-testid="activity-list" data-activity-list role="list"></ol>
+      <section class="activity-detail" data-testid="activity-detail" data-activity-detail hidden aria-label="Activity evidence"></section>
+      <footer class="drawer-footer">Derived from comments, immutable diffs, snapshots, and current evidence.</footer>
+    </aside>
+
+    <aside class="drawer left-drawer" id="direction-drawer" data-testid="left-drawer" data-open="false" aria-hidden="true" aria-label="Design directions" inert>
+      <header class="drawer-header">
+        <div>
+          <p class="drawer-kicker">Styles</p>
+          <h2>Compare or review a visual system</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-left aria-label="Close directions">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m5 5 8 8M13 5l-8 8"/></svg>
+        </button>
+      </header>
+      <div class="direction-list" data-direction-list></div>
+      <footer class="drawer-footer">Choose a style, or leave page feedback on the style under review.</footer>
+    </aside>
+
+    <aside class="drawer right-panel" id="right-panel" data-testid="right-panel" data-open="false" aria-hidden="true" aria-label="Selection controls">
+      <header class="drawer-header">
+        <div>
+          <p class="drawer-kicker" data-panel-mode>Selection</p>
+          <h2 data-panel-title>Choose something on canvas</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-right aria-label="Close controls">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m5 5 8 8M13 5l-8 8"/></svg>
+        </button>
+      </header>
+      <div class="inspector-action-tabs" data-testid="inspector-action-tabs" data-visible="false" role="tablist" aria-label="Selected component action">
+        <button type="button" role="tab" aria-selected="true" data-inspector-action="comment" data-testid="inspector-action-comment">Comment</button>
+        <button type="button" role="tab" aria-selected="false" data-inspector-action="adjust" data-testid="inspector-action-adjust">Adjust</button>
+      </div>
+      <div class="panel-placeholder" data-panel-placeholder>
+        <div class="selection-glyph" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <p>Enter Annotate, then select a recognized component.</p>
+      </div>
+      <div class="annotation-composer" data-annotation-composer data-visible="false">
+        <dl class="context-list" aria-label="Selected component context">
+          <div><dt>Bounds</dt><dd data-context-bounds>—</dd></div>
+          <div><dt>Viewport</dt><dd data-context-viewport>—</dd></div>
+          <div><dt>Role</dt><dd data-context-role>—</dd></div>
+          <div><dt>Tokens</dt><dd data-context-tokens>—</dd></div>
+          <div><dt>Layout</dt><dd data-context-layout>—</dd></div>
+        </dl>
+        <label class="field comment-field">
+          <span>Comment</span>
+          <textarea rows="5" maxlength="8000" aria-label="Comment" placeholder="Describe what should change and why" data-comment-input></textarea>
+        </label>
+        <button class="adjust-disclosure" type="button" data-adjust-disclosure aria-expanded="false">
+          <span>Attach numeric proposal</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 6 3 3 3-3"/></svg>
+        </button>
+        <div class="proposal-fields" data-proposal-fields data-open="false">
+          <label class="field compact-field"><span>Size</span><input name="fontSize" aria-label="Proposed size" type="number" min="8" max="512" step="1" inputmode="decimal"><small>px</small></label>
+          <label class="field compact-field"><span>Tracking</span><input name="letterSpacing" aria-label="Proposed tracking" type="number" min="-20" max="100" step="0.1" inputmode="decimal"><small>px</small></label>
+          <label class="field compact-field"><span>X</span><input name="x" aria-label="Proposed X" type="number" min="-10000" max="10000" step="1" inputmode="decimal"><small>px</small></label>
+          <label class="field compact-field color-field"><span>Color</span><input name="color" aria-label="Proposed color" type="text" inputmode="text" placeholder="#f05b36" pattern="#[0-9a-fA-F]{6}"><i data-color-swatch aria-hidden="true"></i></label>
+        </div>
+      </div>
+      <div class="tweak-inspector" data-testid="tweak-inspector" data-visible="false">
+        <div class="tweak-tabs" role="tablist" aria-label="Tweak control depth">
+          <button type="button" role="tab" aria-selected="true" data-tweak-view="simple">Simple</button>
+          <button type="button" role="tab" aria-selected="false" data-tweak-view="pro">Pro</button>
+          <button type="button" role="tab" aria-selected="false" data-tweak-view="code">Code</button>
+        </div>
+        <div class="tweak-scroll">
+          <section class="tweak-view" data-tweak-view-panel="simple" data-active="true" aria-label="Simple tweak controls">
+            <p class="inspector-section-label">Typography</p>
+            <div class="tweak-grid">
+              <label class="tweak-field tweak-field-wide"><span>Font</span><input aria-label="Font" data-tweak-property="fontFamily" type="text" maxlength="128" autocomplete="off"></label>
+              <label class="tweak-field"><span>Size</span><span class="input-unit"><input aria-label="Size" data-tweak-property="fontSize" type="number" min="8" max="512" step="1"><small>px</small></span></label>
+              <label class="tweak-field"><span>Leading</span><input aria-label="Leading" data-tweak-property="lineHeight" type="number" min="0.5" max="4" step="0.01"></label>
+              <label class="tweak-field"><span>Tracking</span><span class="input-unit"><input aria-label="Tracking" data-tweak-property="letterSpacing" type="number" min="-20" max="100" step="0.1"><small>px</small></span></label>
+              <label class="tweak-field"><span>Alignment</span><select aria-label="Alignment" data-tweak-property="textAlign"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+            </div>
+            <p class="tweak-guidance" data-font-size-guidance hidden>Size won’t affect nested text. Select a text layer.</p>
+            <p class="inspector-section-label">Appearance</p>
+            <div class="tweak-grid">
+              <label class="tweak-field"><span>Text color</span><input aria-label="Text color" data-tweak-property="color" type="text" pattern="#[0-9a-fA-F]{6}" autocomplete="off"></label>
+              <label class="tweak-field"><span>Fill color</span><input aria-label="Fill color" data-tweak-property="backgroundColor" type="text" pattern="#[0-9a-fA-F]{6}" autocomplete="off"></label>
+              <label class="tweak-field"><span>Radius</span><span class="input-unit"><input aria-label="Radius" data-tweak-property="borderRadius" type="number" min="0" max="1000" step="1"><small>px</small></span></label>
+              <label class="tweak-field"><span>Opacity</span><input aria-label="Opacity" data-tweak-property="opacity" type="number" min="0" max="1" step="0.01"></label>
+            </div>
+            <p class="inspector-section-label">Layout</p>
+            <div class="tweak-grid">
+              <label class="tweak-field"><span>Padding</span><span class="input-unit"><input aria-label="Padding" data-tweak-property="padding" type="number" min="0" max="1000" step="1"><small>px</small></span></label>
+              <label class="tweak-field"><span>Gap</span><span class="input-unit"><input aria-label="Gap" data-tweak-property="gap" type="number" min="0" max="1000" step="1"><small>px</small></span></label>
+              <label class="tweak-field"><span>Width</span><span class="input-unit"><input aria-label="Width" data-tweak-property="width" type="number" min="1" max="10000" step="1"><small>px</small></span></label>
+              <label class="tweak-field"><span>Height</span><span class="input-unit"><input aria-label="Height" data-tweak-property="height" type="number" min="1" max="10000" step="1"><small>px</small></span></label>
+              <label class="tweak-field"><span>X</span><span class="input-unit"><input aria-label="X" data-tweak-property="x" type="number" min="-10000" max="10000" step="1"><small>px</small></span></label>
+              <label class="tweak-field"><span>Y</span><span class="input-unit"><input aria-label="Y" data-tweak-property="y" type="number" min="-10000" max="10000" step="1"><small>px</small></span></label>
+            </div>
+          </section>
+          <section class="tweak-view" data-tweak-view-panel="pro" data-active="false" aria-label="Pro tweak controls">
+            <p class="inspector-section-label">Motion</p>
+            <div class="tweak-grid">
+              <label class="tweak-field"><span>Motion delay</span><span class="input-unit"><input aria-label="Motion delay" data-tweak-property="motionDelay" type="number" min="0" max="60000" step="10"><small>ms</small></span></label>
+              <label class="tweak-field"><span>Motion duration</span><span class="input-unit"><input aria-label="Motion duration" data-tweak-property="motionDuration" type="number" min="0" max="60000" step="10"><small>ms</small></span></label>
+              <label class="tweak-field tweak-field-wide"><span>Motion easing</span><select aria-label="Motion easing" data-tweak-property="motionEasing"><option value="linear">linear</option><option value="ease">ease</option><option value="ease-in">ease-in</option><option value="ease-out">ease-out</option><option value="ease-in-out">ease-in-out</option><option value="expo.out">expo.out</option><option value="quart.out">quart.out</option><option value="spring.soft">spring.soft</option></select></label>
+            </div>
+            <div class="pro-note"><strong>Live preview</strong><span>Motion values are stored as structured tokens, never raw CSS.</span></div>
+          </section>
+          <section class="tweak-view code-view" data-tweak-view-panel="code" data-active="false" aria-label="Structured tweak code">
+            <header><span>Structured patch</span><small>live</small></header>
+            <pre data-tweak-code>[]</pre>
+          </section>
+          <section class="tweak-history" aria-label="History and snapshots">
+            <header><div><span>History</span><small>Immutable snapshots</small></div><strong data-history-count>0</strong></header>
+            <div class="history-list" data-history-list><p>No saved tweaks yet.</p></div>
+            <div class="rollback-confirmation" data-rollback-confirmation data-visible="false">
+              <p>Create a new revision from this snapshot?</p>
+              <div><button type="button" class="secondary-button" data-cancel-rollback>Keep current</button><button type="button" class="primary-button" data-confirm-rollback>Confirm rollback</button></div>
+            </div>
+            <button type="button" class="secondary-button rollback-button" data-rollback disabled>Roll back</button>
+          </section>
+        </div>
+      </div>
+      <footer class="panel-footer">
+        <div class="annotation-actions" data-annotation-actions data-visible="false">
+          <button class="secondary-button" type="button" data-cancel-annotation>Cancel</button>
+          <button class="primary-button" type="button" data-save-comment>Save comment <kbd>⌘↵</kbd></button>
+        </div>
+        <div class="tweak-actions" data-tweak-actions data-visible="false">
+          <button class="secondary-button" type="button" data-discard-tweaks>Discard tweaks <kbd>⌘Z</kbd></button>
+          <button class="primary-button" type="button" data-save-tweaks>Save tweaks <kbd>⌘S</kbd></button>
+        </div>
+      </footer>
+    </aside>
+  </main>
+
+  <footer class="statusbar" aria-label="Canvas status">
+    <span data-mode-label>Browse</span>
+    <span class="status-dot" aria-hidden="true"></span>
+    <span data-zoom-label>100%</span>
+    <span class="status-dot" aria-hidden="true"></span>
+    <span data-revision-label>revision —</span>
+    <div class="zoom-controls" role="group" aria-label="Canvas zoom">
+      <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+      <output data-zoom-output>100%</output>
+      <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" data-zoom="fit" aria-label="Fit canvas">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v3M10 3h3v3M6 13H3v-3M10 13h3v-3"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast role="status" aria-live="polite" data-visible="false"></div>
+  <div class="visually-hidden" data-activity-live role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
